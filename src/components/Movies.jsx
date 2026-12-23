@@ -27,30 +27,6 @@ export function Movies({ save, setSave, favoris, setFavoris }) {
 
     const navigate = useNavigate()
 
-    // function Search() {
-    //     Promise.all([
-    //         axios.get(`https://www.omdbapi.com/?apikey=${KEY}&s=${name}&type=movie&page=1`),
-    //         axios.get(`https://www.omdbapi.com/?apikey=${KEY}&s=${name}&type=movie&page=2`),
-    //         axios.get(`https://www.omdbapi.com/?apikey=${KEY}&s=${name}&type=movie&page=3`),
-
-    //         axios.get(`https://www.omdbapi.com/?apikey=${KEY}&s=${name}&type=series&page=4`),
-    //         axios.get(`https://www.omdbapi.com/?apikey=${KEY}&s=${name}&type=series&page=5`),
-    //         axios.get(`https://www.omdbapi.com/?apikey=${KEY}&s=${name}&type=series&page=6`)
-
-    //     ])
-    //         .then(([res1, res2, res3, res4, res5, res6]) => {
-    //             const arr = [...res1.data.Search || [], ...res2.data.Search || [], ...res3.data.Search || [],
-    //             ...res4.data.Search || [], ...res5.data.Search || [], ...res6.data.Search || []]
-
-    //             setMovies(arr);
-
-
-    //         })
-    //         .catch((err) => console.log(err));
-
-    // }
-
-
     function saveMovie(saveM) {
         const found = save.find((m) => m.imdbID === saveM.imdbID)
         if (!found) {
@@ -86,7 +62,7 @@ export function Movies({ save, setSave, favoris, setFavoris }) {
                 onSubmit={(e) => {
                     navigate(`/Search/${name}`)
                     e.preventDefault()
-                    // Search()
+                  
                 }}
             >
                 <input type="text" placeholder="Search" onChange={(e)=>setName(e.target.value)}/>
